@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLACKLINE BARBER – Barber shop a Milano</title>
+<meta name="description" content="Taglio, barba e rifinitura a rasoio su appuntamento. Prenota su WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== COLORI E FONT: cambia questi e cambia tutto il sito ====== */
+  :root {
+    --bg: #15140f;
+    --surface: #1e1c16;
+    --text: #efe9dc;
+    --muted: #a39d8f;
+    --accent: #c9ad7c;      /* ottone */
+    --accent-ink: #15140f;
+    --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+  *, *::before, *::after { box-sizing: inherit; }
+  body {
+    margin: 0; min-height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { min-height: 100svh; display: flex; flex-direction: column; padding: 0 1.5rem; max-width: 72rem; margin: 0 auto; }
+
+  /* ====== Barra in alto ====== */
+  header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; }
+  .logo { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; letter-spacing: .08em; line-height: 1; }
+  .logo span { color: var(--accent); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3rem; padding: 0 1.5rem; border-radius: 2px;
+    background: var(--accent); color: var(--accent-ink);
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: background .2s;
+  }
+  .btn:hover { background: #dcc293; }
+  .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .btn-sm { min-height: 2.5rem; padding: 0 1rem; font-size: .9rem; }
+
+  /* ====== Hero ====== */
+  .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 3rem 0 2rem; }
+  h1 {
+    font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(3.6rem, 17vw, 9.5rem); line-height: .88; letter-spacing: .01em;
+    margin: 0;
+  }
+  /* La linea: il segno distintivo del brand */
+  .line { height: 2px; background: var(--accent); margin: 2rem 0 1.75rem; transform-origin: left; animation: draw 1.1s cubic-bezier(.7,0,.2,1) .2s both; }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .lead { max-width: 34rem; color: var(--muted); font-size: 1.1rem; margin: 0 0 2rem; }
+  .lead strong { color: var(--text); font-weight: 500; }
+  .cta-note { margin: .9rem 0 0; font-size: .9rem; color: var(--muted); }
+
+  /* ====== Info rapide ====== */
+  .info { display: grid; gap: 1.25rem; padding: 1.75rem 0 2rem; border-top: 1px solid #2c2a22; }
+  .info h2 { font-size: .9rem; font-weight: 700; color: var(--accent); margin: 0 0 .15rem; }
+  .info p { margin: 0; color: var(--text); }
+  @media (min-width: 640px) {
+    .page { padding: 0 3rem; }
+    .info { grid-template-columns: repeat(3, 1fr); }
+  }
+  /* ====== Servizi e prezzi ====== */
+  .services { padding: 4rem 0 3rem; }
+  .services h2 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 10vw, 4.5rem); line-height: .95; margin: 0 0 .75rem; }
+  .services .intro { color: var(--muted); margin: 0 0 2rem; max-width: 30rem; }
+  .menu { max-width: 42rem; border-top: 2px solid var(--accent); }
+  .row { display: flex; align-items: baseline; gap: 1rem; padding: 1.15rem .5rem; border-bottom: 1px solid #2c2a22; color: inherit; text-decoration: none; transition: background .2s; }
+  .row:hover { background: var(--surface); }
+  .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .row .what { flex: 1; }
+  .row .name { display: block; font-weight: 700; font-size: 1.05rem; }
+  .row .desc { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; margin-top: .15rem; }
+  .row .price { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; color: var(--accent); white-space: nowrap; }
+  .services .note { color: var(--muted); font-size: .9rem; margin: 1.25rem 0 0; }
+  .nav { display: flex; align-items: center; gap: 1.25rem; }
+  .navlink { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  .navlink:hover { color: var(--text); }
+  /* ====== Il barber ====== */
+  .barber { display: grid; gap: 2rem; padding: 3rem 0 4rem; border-top: 1px solid #2c2a22; }
+  .portrait { aspect-ratio: 4 / 5; max-height: 32rem; width: 100%; background: linear-gradient(160deg, #26231b 0%, var(--surface) 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; border-bottom: 2px solid var(--accent); }
+  .portrait .mono { font-family: var(--font-display); font-weight: 900; font-size: clamp(6rem, 30vw, 11rem); line-height: .8; color: #2f2b21; }
+  .portrait .cap { color: var(--muted); font-size: .85rem; margin-top: 1rem; }
+  .barber h2 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 10vw, 4.5rem); line-height: .95; margin: 0 0 1.25rem; }
+  .barber p { margin: 0 0 1rem; max-width: 34rem; color: var(--muted); }
+  .barber p strong { color: var(--text); font-weight: 500; }
+  .quote { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.1; color: var(--text); border-left: 2px solid var(--accent); padding-left: 1rem; margin: 1.75rem 0 2rem; max-width: 26rem; }
+  @media (min-width: 760px) {
+    .barber { grid-template-columns: 5fr 6fr; gap: 4rem; align-items: center; padding: 5rem 0 6rem; }
+  }
+  /* ====== Gallery ====== */
+  .gallery { padding: 3rem 0 4rem; border-top: 1px solid #2c2a22; }
+  .gallery h2 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 10vw, 4.5rem); line-height: .95; margin: 0 0 .75rem; }
+  .gallery .intro { color: var(--muted); margin: 0 0 2rem; max-width: 30rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .shot { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
+  .shot.wide { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot .ph { position: absolute; inset: 0; }
+  .ph.a { background: linear-gradient(150deg, #2b271e, #17150f 70%); }
+  .ph.b { background: linear-gradient(200deg, #231f17, #1b1912 60%, #2a261c); }
+  .ph.c { background: linear-gradient(120deg, #181710, #2d2920); }
+  .ph.d { background: linear-gradient(170deg, #2a251b, #15140f 75%); }
+  .ph.e { background: linear-gradient(210deg, #1d1b14, #2c281f); }
+  .ph.f { background: linear-gradient(135deg, #25221a, #16150f 65%); }
+  .shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem .9rem .8rem; font-size: .85rem; color: var(--text); background: linear-gradient(transparent, rgba(21,20,15,.85)); }
+  .shot figcaption::before { content: ""; display: block; width: 1.5rem; height: 2px; background: var(--accent); margin-bottom: .5rem; }
+  .gallery .note { color: var(--muted); font-size: .9rem; margin: 1.25rem 0 0; }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+    .shot.wide { grid-column: span 2; aspect-ratio: auto; }
+    .gallery { padding: 5rem 0 6rem; }
+  }
+  @media (max-width: 519px) { .navlink { display: none; } }
+  /* ====== Contatti ====== */
+  .contact { display: grid; gap: 2.5rem; padding: 3rem 0 4rem; border-top: 1px solid #2c2a22; }
+  .contact h2 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 10vw, 4.5rem); line-height: .95; margin: 0 0 1.5rem; }
+  .contact h3 { font-size: .9rem; font-weight: 700; color: var(--accent); margin: 0 0 .35rem; }
+  .contact address { font-style: normal; font-size: 1.2rem; line-height: 1.4; margin: 0 0 1.75rem; }
+  .hours { margin: 0; max-width: 24rem; }
+  .hours div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid #2c2a22; }
+  .hours dt { color: var(--muted); }
+  .hours dd { margin: 0; text-align: right; }
+  .actions { display: grid; gap: .75rem; align-content: start; max-width: 24rem; }
+  .btn-lg { min-height: 3.5rem; font-size: 1.05rem; }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid #4a4538; }
+  .btn-ghost:hover { background: var(--surface); border-color: var(--accent); }
+  .actions .small { color: var(--muted); font-size: .9rem; margin: .5rem 0 0; }
+  footer { border-top: 1px solid #2c2a22; padding: 1.5rem 0 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; color: var(--muted); font-size: .85rem; }
+  @media (min-width: 760px) {
+    .contact { grid-template-columns: 6fr 5fr; gap: 4rem; padding: 5rem 0 6rem; }
+  }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { .line { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo">BLACK<span>LINE</span></div>
+    <nav class="nav"><a class="navlink" href="#servizi">Servizi</a><a class="navlink" href="#barber">Il barber</a><a class="navlink" href="#gallery">Gallery</a><a class="navlink" href="#contatti">Contatti</a><a class="btn btn-sm" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota</a></nav>
+  </header>
+
+  <main class="hero">
+    <h1>Linee nette.<br>Zero scorciatoie.</h1>
+    <div class="line" aria-hidden="true"></div>
+    <p class="lead"><strong>Taglio, barba e rifinitura a rasoio.</strong> Una poltrona alla volta, solo su appuntamento, nel cuore di Milano.</p>
+    <div>
+      <a class="btn" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+      <p class="cta-note">Rispondiamo di solito entro un’ora.</p>
+    </div>
+  </main>
+
+  <section class="info" aria-label="Informazioni">
+    <div><h2>Dove siamo</h2><p>Via Torino 48, Milano</p></div>
+    <div><h2>Orari</h2><p>Mar–Sab, 9:30–19:30</p></div>
+    <div><h2>Chiuso</h2><p>Domenica e lunedì</p></div>
+  </section>
+
+  <section class="services" id="servizi">
+    <h2>Servizi e prezzi</h2>
+    <p class="intro">Ogni servizio include consulenza, asciugamano caldo e finitura a mano. Niente fretta.</p>
+    <div class="menu">
+      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Taglio%20classico" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio classico</span><span class="desc">Forbici e macchinetta, 40 minuti</span></span><span class="price">€25</span></a>
+      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Barba%20a%20rasoio" target="_blank" rel="noopener"><span class="what"><span class="name">Barba a rasoio</span><span class="desc">Panno caldo, rasoio a mano libera, olio finale, 30 minuti</span></span><span class="price">€18</span></a>
+      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Taglio%20e%20barba" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio e barba</span><span class="desc">Il servizio completo, 1 ora</span></span><span class="price">€40</span></a>
+      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Rifinitura" target="_blank" rel="noopener"><span class="what"><span class="name">Rifinitura e contorni</span><span class="desc">Nuca, basette e barba tra un taglio e l’altro, 15 minuti</span></span><span class="price">€10</span></a>
+      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Rasatura%20testa" target="_blank" rel="noopener"><span class="what"><span class="name">Rasatura testa</span><span class="desc">Rasoio e panno caldo, 30 minuti</span></span><span class="price">€20</span></a>
+      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Taglio%20bambino" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio bambino</span><span class="desc">Fino a 12 anni, 30 minuti</span></span><span class="price">€18</span></a>
+    </div>
+    <p class="note">Tocca un servizio per prenotarlo su WhatsApp.</p>
+  </section>
+
+  <section class="barber" id="barber">
+    <div class="portrait" role="img" aria-label="Spazio per la foto di Marco Ricci">
+      <div class="mono">MR</div>
+      <div class="cap">Marco Ricci, fondatore</div>
+    </div>
+    <div>
+      <h2>Marco Ricci</h2>
+      <p><strong>Dodici anni dietro la poltrona.</strong> Marco ha iniziato a quindici anni spazzando i capelli in una bottega di Porta Venezia e ha imparato il rasoio da un barbiere di settantadue anni che non ha mai usato un timer.</p>
+      <p>Nel 2019 ha aperto BLACKLINE con una sola poltrona e una regola: ogni cliente ha il tempo che serve, senza guardare l’orologio.</p>
+      <p class="quote">Un taglio fatto bene si nota quando non si nota.</p>
+      <a class="btn" href="https://wa.me/393000000000?text=Ciao%20Marco%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota con Marco</a>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <h2>Il nostro lavoro</h2>
+    <p class="intro">Tagli, barbe e il posto dove nascono.</p>
+    <div class="grid">
+      <!-- Per usare una foto vera: sostituisci <div class="ph a"></div> con <img src="foto1.jpg" alt="Descrizione della foto"> -->
+      <figure class="shot wide"><div class="ph a"></div><figcaption>La poltrona, la sera</figcaption></figure>
+      <figure class="shot"><div class="ph b"></div><figcaption>Fade alto, finitura a mano</figcaption></figure>
+      <figure class="shot"><div class="ph c"></div><figcaption>Barba scolpita a rasoio</figcaption></figure>
+      <figure class="shot"><div class="ph d"></div><figcaption>Taglio classico</figcaption></figure>
+      <figure class="shot"><div class="ph e"></div><figcaption>Panno caldo</figcaption></figure>
+      <figure class="shot wide"><div class="ph f"></div><figcaption>Gli attrezzi di Marco</figcaption></figure>
+    </div>
+    <p class="note">Altri lavori su Instagram: @blacklinebarber.mi</p>
+  </section>
+
+  <section class="contact" id="contatti">
+    <div>
+      <h2>Passa a trovarci</h2>
+      <h3>Indirizzo</h3>
+      <address>Via Torino 48<br>20123 Milano<br>Metro M1 e M3, fermata Duomo, 5 minuti a piedi</address>
+      <h3>Orari</h3>
+      <dl class="hours">
+        <div><dt>Martedì – Sabato</dt><dd>9:30 – 19:30</dd></div>
+        <div><dt>Domenica e lunedì</dt><dd>Chiuso</dd></div>
+      </dl>
+    </div>
+    <div class="actions">
+      <a class="btn btn-lg" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+      <a class="btn btn-lg btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Via+Torino+48+Milano" target="_blank" rel="noopener">Apri su Google Maps</a>
+      <a class="btn btn-lg btn-ghost" href="tel:+393000000000">Chiama il negozio</a>
+      <p class="small">Si lavora solo su appuntamento. Per cambiare o annullare, scrivici su WhatsApp entro il giorno prima.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 BLACKLINE BARBER · Via Torino 48, Milano</span>
+    <span>P.IVA 00000000000</span>
+  </footer>
+</div>
+</body>
+</html>
