@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BLACKLINE BARBER – Barber shop a Milano</title>
-<meta name="description" content="Taglio, barba e rifinitura a rasoio su appuntamento. Prenota su WhatsApp.">
+<title>BLACKLINE – Concept dimostrativo di barber shop (DYMSTUDIO)</title>
+<meta name="description" content="Concept dimostrativo DYMSTUDIO di sito per barber shop: nome, persone, indirizzo, prezzi e contatti sono illustrativi e non rappresentano un'attività reale.">
+<!-- Demo: non indicizzata dai motori di ricerca, ma raggiungibile con il link diretto -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://khadimmbay.github.io/blackline-barber./">
+<!-- Anteprima quando il link viene condiviso -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="DYMSTUDIO">
+<meta property="og:title" content="BLACKLINE – Concept dimostrativo di barber shop">
+<meta property="og:description" content="Demo DYMSTUDIO: un sito per barber shop con listino chiaro e prenotazione su WhatsApp. Dati illustrativi, attività non reale.">
+<meta property="og:url" content="https://khadimmbay.github.io/blackline-barber./">
+<meta name="twitter:card" content="summary">
+<!-- Icona incorporata nella pagina (nessun file aggiuntivo) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2315140f'/%3E%3Crect x='14' y='44' width='36' height='4' fill='%23c9ad7c'/%3E%3Ctext x='32' y='38' font-family='Arial Narrow,Arial,sans-serif' font-weight='900' font-size='34' fill='%23efe9dc' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,9 +49,15 @@
 
   .page { min-height: 100svh; display: flex; flex-direction: column; padding: 0 1.5rem; max-width: 72rem; margin: 0 auto; }
 
+  /* ====== Avviso demo e accesso rapido ====== */
+  .demo-banner { background: var(--accent); color: var(--accent-ink); text-align: center; font-size: .85rem; font-weight: 700; line-height: 1.45; padding: .7rem 1.25rem; }
+  .skip { position: absolute; left: 1rem; top: -10rem; z-index: 100; background: var(--text); color: var(--bg); padding: .75rem 1rem; font-weight: 700; }
+  .skip:focus { top: 1rem; }
+  main:focus { outline: none; }
+
   /* ====== Barra in alto ====== */
-  header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; }
-  .logo { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; letter-spacing: .08em; line-height: 1; }
+  header { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: 1.25rem 0; }
+  .logo { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; letter-spacing: .08em; line-height: 1; color: inherit; text-decoration: none; }
   .logo span { color: var(--accent); }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
@@ -65,9 +85,9 @@
   .cta-note { margin: .9rem 0 0; font-size: .9rem; color: var(--muted); }
 
   /* ====== Info rapide ====== */
-  .info { display: grid; gap: 1.25rem; padding: 1.75rem 0 2rem; border-top: 1px solid #2c2a22; }
-  .info h2 { font-size: .9rem; font-weight: 700; color: var(--accent); margin: 0 0 .15rem; }
-  .info p { margin: 0; color: var(--text); }
+  .info { display: grid; gap: 1.25rem; margin: 0; padding: 1.75rem 0 2rem; border-top: 1px solid #2c2a22; }
+  .info dt { font-size: .9rem; font-weight: 700; color: var(--accent); margin: 0 0 .15rem; }
+  .info dd { margin: 0; color: var(--text); }
   @media (min-width: 640px) {
     .page { padding: 0 3rem; }
     .info { grid-template-columns: repeat(3, 1fr); }
@@ -85,8 +105,11 @@
   .row .desc { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; margin-top: .15rem; }
   .row .price { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; color: var(--accent); white-space: nowrap; }
   .services .note { color: var(--muted); font-size: .9rem; margin: 1.25rem 0 0; }
-  .nav { display: flex; align-items: center; gap: 1.25rem; }
-  .navlink { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  /* Menu principale: in riga su desktop, a scomparsa sul telefono (vedi sotto) */
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+  .header-actions { display: flex; align-items: center; gap: .6rem; margin-left: auto; }
+  .menu-btn { display: none; }
+  .navlink { display: inline-block; padding: .4rem 0; color: var(--muted); text-decoration: none; font-size: .95rem; }
   .navlink:hover { color: var(--text); }
   /* ====== Il barber ====== */
   .barber { display: grid; gap: 2rem; padding: 3rem 0 4rem; border-top: 1px solid #2c2a22; }
@@ -120,10 +143,30 @@
   .gallery .note { color: var(--muted); font-size: .9rem; margin: 1.25rem 0 0; }
   @media (min-width: 760px) {
     .grid { grid-template-columns: repeat(3, 1fr); gap: .75rem; }
-    .shot.wide { grid-column: span 2; aspect-ratio: auto; }
+    /* La foto larga mantiene le proporzioni 16:10 anche quando è da sola sulla riga
+       (con "auto" l'ultima scendeva a 0 px); le foto della stessa riga si allineano in altezza */
+    .shot.wide { grid-column: span 2; aspect-ratio: 16 / 10; }
+    .grid > .shot { align-self: stretch; }
     .gallery { padding: 5rem 0 6rem; }
   }
-  @media (max-width: 519px) { .navlink { display: none; } }
+  /* Menu sul telefono: senza JavaScript i link restano visibili sotto il logo, con JavaScript diventano un menu a scomparsa */
+  @media (max-width: 719px) {
+    .nav { order: 3; width: 100%; }
+    .js .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 30; width: auto; padding: .25rem 0 1rem; background: var(--bg); border-bottom: 1px solid #2c2a22; }
+    .js .nav.open { display: block; }
+    .js .nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .js .navlink { display: block; padding: .8rem 0; font-size: 1.1rem; color: var(--text); border-top: 1px solid #2c2a22; }
+    .js .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; background: transparent; color: var(--text); border: 1px solid #4a4538; border-radius: 2px; cursor: pointer; }
+    .menu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  }
+  .menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 1.25rem; height: 2px; background: currentColor; transition: transform .2s, background-color .2s; }
+  .menu-icon { position: relative; }
+  .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+  .menu-icon::before { top: -6px; }
+  .menu-icon::after { top: 6px; }
+  .menu-btn[aria-expanded="true"] .menu-icon { background: transparent; }
+  .menu-btn[aria-expanded="true"] .menu-icon::before { transform: translateY(6px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
   /* ====== Contatti ====== */
   .contact { display: grid; gap: 2.5rem; padding: 3rem 0 4rem; border-top: 1px solid #2c2a22; }
   .contact h2 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 10vw, 4.5rem); line-height: .95; margin: 0 0 1.5rem; }
@@ -147,94 +190,127 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#contenuto">Salta al contenuto</a>
+<div class="demo-banner" role="note">Concept dimostrativo DYMSTUDIO — nome, persone, indirizzo, prezzi e contatti sono puramente illustrativi e non rappresentano un'attività reale.</div>
 <div class="page">
   <header>
-    <div class="logo">BLACK<span>LINE</span></div>
-    <nav class="nav"><a class="navlink" href="#servizi">Servizi</a><a class="navlink" href="#barber">Il barber</a><a class="navlink" href="#gallery">Gallery</a><a class="navlink" href="#contatti">Contatti</a><a class="btn btn-sm" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota</a></nav>
+    <a class="logo" href="#top">BLACK<span>LINE</span></a>
+    <nav class="nav" id="menu-principale" aria-label="Menu principale">
+      <ul>
+        <li><a class="navlink" href="#servizi">Servizi</a></li>
+        <li><a class="navlink" href="#barber">Il barber</a></li>
+        <li><a class="navlink" href="#gallery">Gallery</a></li>
+        <li><a class="navlink" href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-sm" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener">Prenota</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principale" aria-label="Apri il menu"><span class="menu-icon" aria-hidden="true"></span></button>
+    </div>
   </header>
 
-  <main class="hero">
+  <main id="contenuto" tabindex="-1">
+  <section class="hero" id="top">
     <h1>Linee nette.<br>Zero scorciatoie.</h1>
     <div class="line" aria-hidden="true"></div>
-    <p class="lead"><strong>Taglio, barba e rifinitura a rasoio.</strong> Una poltrona alla volta, solo su appuntamento, nel cuore di Milano.</p>
+    <p class="lead"><strong>Taglio, barba e rifinitura a rasoio.</strong> Una poltrona alla volta, solo su appuntamento.</p>
     <div>
-      <a class="btn" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota su WhatsApp</a>
-      <p class="cta-note">Rispondiamo di solito entro un’ora.</p>
+      <a class="btn" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+      <p class="cta-note">Nella demo i pulsanti WhatsApp aprono la chat di DYMSTUDIO.</p>
     </div>
-  </main>
+  </section>
 
-  <section class="info" aria-label="Informazioni">
-    <div><h2>Dove siamo</h2><p>Via Torino 48, Milano</p></div>
-    <div><h2>Orari</h2><p>Mar–Sab, 9:30–19:30</p></div>
-    <div><h2>Chiuso</h2><p>Domenica e lunedì</p></div>
+  <section aria-label="Informazioni principali">
+    <dl class="info">
+      <div><dt>Dove siamo</dt><dd>Milano — posizione illustrativa</dd></div>
+      <div><dt>Orari</dt><dd>Mar–Sab, 9:30–19:30</dd></div>
+      <div><dt>Chiuso</dt><dd>Domenica e lunedì</dd></div>
+    </dl>
   </section>
 
   <section class="services" id="servizi">
     <h2>Servizi e prezzi</h2>
     <p class="intro">Ogni servizio include consulenza, asciugamano caldo e finitura a mano. Niente fretta.</p>
     <div class="menu">
-      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Taglio%20classico" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio classico</span><span class="desc">Forbici e macchinetta, 40 minuti</span></span><span class="price">€25</span></a>
-      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Barba%20a%20rasoio" target="_blank" rel="noopener"><span class="what"><span class="name">Barba a rasoio</span><span class="desc">Panno caldo, rasoio a mano libera, olio finale, 30 minuti</span></span><span class="price">€18</span></a>
-      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Taglio%20e%20barba" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio e barba</span><span class="desc">Il servizio completo, 1 ora</span></span><span class="price">€40</span></a>
-      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Rifinitura" target="_blank" rel="noopener"><span class="what"><span class="name">Rifinitura e contorni</span><span class="desc">Nuca, basette e barba tra un taglio e l’altro, 15 minuti</span></span><span class="price">€10</span></a>
-      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Rasatura%20testa" target="_blank" rel="noopener"><span class="what"><span class="name">Rasatura testa</span><span class="desc">Rasoio e panno caldo, 30 minuti</span></span><span class="price">€20</span></a>
-      <a class="row" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%3A%20Taglio%20bambino" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio bambino</span><span class="desc">Fino a 12 anni, 30 minuti</span></span><span class="price">€18</span></a>
+      <a class="row" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20(servizio%3A%20Taglio%20classico)%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio classico</span><span class="desc">Forbici e macchinetta, 40 minuti</span></span><span class="price">€25</span></a>
+      <a class="row" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20(servizio%3A%20Barba%20a%20rasoio)%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener"><span class="what"><span class="name">Barba a rasoio</span><span class="desc">Panno caldo, rasoio a mano libera, olio finale, 30 minuti</span></span><span class="price">€18</span></a>
+      <a class="row" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20(servizio%3A%20Taglio%20e%20barba)%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio e barba</span><span class="desc">Il servizio completo, 1 ora</span></span><span class="price">€40</span></a>
+      <a class="row" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20(servizio%3A%20Rifinitura%20e%20contorni)%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener"><span class="what"><span class="name">Rifinitura e contorni</span><span class="desc">Nuca, basette e barba tra un taglio e l’altro, 15 minuti</span></span><span class="price">€10</span></a>
+      <a class="row" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20(servizio%3A%20Rasatura%20testa)%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener"><span class="what"><span class="name">Rasatura testa</span><span class="desc">Rasoio e panno caldo, 30 minuti</span></span><span class="price">€20</span></a>
+      <a class="row" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20(servizio%3A%20Taglio%20bambino)%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener"><span class="what"><span class="name">Taglio bambino</span><span class="desc">Fino a 12 anni, 30 minuti</span></span><span class="price">€18</span></a>
     </div>
-    <p class="note">Tocca un servizio per prenotarlo su WhatsApp.</p>
+    <p class="note">Tocca un servizio: nella demo si apre WhatsApp di DYMSTUDIO con il servizio già indicato nel messaggio. Prezzi illustrativi.</p>
   </section>
 
   <section class="barber" id="barber">
-    <div class="portrait" role="img" aria-label="Spazio per la foto di Marco Ricci">
-      <div class="mono">MR</div>
-      <div class="cap">Marco Ricci, fondatore</div>
+    <div class="portrait" role="img" aria-label="Spazio illustrativo per la foto del barber">
+      <div class="mono" aria-hidden="true">B</div>
+      <div class="cap">Spazio per la foto del barber</div>
     </div>
     <div>
-      <h2>Marco Ricci</h2>
-      <p><strong>Dodici anni dietro la poltrona.</strong> Marco ha iniziato a quindici anni spazzando i capelli in una bottega di Porta Venezia e ha imparato il rasoio da un barbiere di settantadue anni che non ha mai usato un timer.</p>
-      <p>Nel 2019 ha aperto BLACKLINE con una sola poltrona e una regola: ogni cliente ha il tempo che serve, senza guardare l’orologio.</p>
+      <h2>Il barber</h2>
+      <p><strong>Qui si presenta chi lavora in negozio.</strong> In un sito reale, questa sezione racconta con le parole del titolare esperienza, stile e modo di lavorare, accanto a una sua fotografia.</p>
+      <p>Nella demo il testo è illustrativo: non descrive nessuna persona reale.</p>
       <p class="quote">Un taglio fatto bene si nota quando non si nota.</p>
-      <a class="btn" href="https://wa.me/393000000000?text=Ciao%20Marco%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota con Marco</a>
+      <a class="btn" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener">Prenota su WhatsApp</a>
     </div>
   </section>
 
   <section class="gallery" id="gallery">
     <h2>Il nostro lavoro</h2>
-    <p class="intro">Tagli, barbe e il posto dove nascono.</p>
+    <p class="intro">Tagli, barbe e il posto dove nascono. Nella demo i riquadri sono illustrativi: le fotografie reali vengono fornite dall'attività.</p>
     <div class="grid">
-      <!-- Per usare una foto vera: sostituisci <div class="ph a"></div> con <img src="foto1.jpg" alt="Descrizione della foto"> -->
-      <figure class="shot wide"><div class="ph a"></div><figcaption>La poltrona, la sera</figcaption></figure>
-      <figure class="shot"><div class="ph b"></div><figcaption>Fade alto, finitura a mano</figcaption></figure>
-      <figure class="shot"><div class="ph c"></div><figcaption>Barba scolpita a rasoio</figcaption></figure>
-      <figure class="shot"><div class="ph d"></div><figcaption>Taglio classico</figcaption></figure>
-      <figure class="shot"><div class="ph e"></div><figcaption>Panno caldo</figcaption></figure>
-      <figure class="shot wide"><div class="ph f"></div><figcaption>Gli attrezzi di Marco</figcaption></figure>
+      <!-- Per usare una foto vera: sostituisci <div class="ph a" aria-hidden="true"></div> con <img src="foto1.jpg" alt="Descrizione della foto" width="800" height="1000" loading="lazy"> e togli "Spazio foto" dalla didascalia -->
+      <figure class="shot wide"><div class="ph a" aria-hidden="true"></div><figcaption>Spazio foto illustrativo · La poltrona, la sera</figcaption></figure>
+      <figure class="shot"><div class="ph b" aria-hidden="true"></div><figcaption>Spazio foto illustrativo · Fade alto, finitura a mano</figcaption></figure>
+      <figure class="shot"><div class="ph c" aria-hidden="true"></div><figcaption>Spazio foto illustrativo · Barba scolpita a rasoio</figcaption></figure>
+      <figure class="shot"><div class="ph d" aria-hidden="true"></div><figcaption>Spazio foto illustrativo · Taglio classico</figcaption></figure>
+      <figure class="shot"><div class="ph e" aria-hidden="true"></div><figcaption>Spazio foto illustrativo · Panno caldo</figcaption></figure>
+      <figure class="shot wide"><div class="ph f" aria-hidden="true"></div><figcaption>Spazio foto illustrativo · Gli attrezzi del mestiere</figcaption></figure>
     </div>
-    <p class="note">Altri lavori su Instagram: @blacklinebarber.mi</p>
+    <p class="note">In un sito reale, qui c'è il collegamento al profilo Instagram dell'attività (nella demo non è collegato).</p>
   </section>
 
   <section class="contact" id="contatti">
     <div>
       <h2>Passa a trovarci</h2>
-      <h3>Indirizzo</h3>
-      <address>Via Torino 48<br>20123 Milano<br>Metro M1 e M3, fermata Duomo, 5 minuti a piedi</address>
-      <h3>Orari</h3>
+      <h3>Dove siamo</h3>
+      <address>Milano — posizione illustrativa</address>
+      <h3>Orari (illustrativi)</h3>
       <dl class="hours">
         <div><dt>Martedì – Sabato</dt><dd>9:30 – 19:30</dd></div>
         <div><dt>Domenica e lunedì</dt><dd>Chiuso</dd></div>
       </dl>
     </div>
     <div class="actions">
-      <a class="btn btn-lg" href="https://wa.me/393000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota su WhatsApp</a>
-      <a class="btn btn-lg btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Via+Torino+48+Milano" target="_blank" rel="noopener">Apri su Google Maps</a>
-      <a class="btn btn-lg btn-ghost" href="tel:+393000000000">Chiama il negozio</a>
+      <a class="btn btn-lg" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20la%20demo%20BLACKLINE%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+      <a class="btn btn-lg btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Milano" target="_blank" rel="noopener">Apri Milano su Google Maps</a>
       <p class="small">Si lavora solo su appuntamento. Per cambiare o annullare, scrivici su WhatsApp entro il giorno prima.</p>
+      <p class="small">Demo: WhatsApp apre la chat di DYMSTUDIO; la mappa mostra la città, non un indirizzo.</p>
     </div>
   </section>
+  </main>
 
   <footer>
-    <span>© 2026 BLACKLINE BARBER · Via Torino 48, Milano</span>
-    <span>P.IVA 00000000000</span>
+    <span>© 2026 BLACKLINE · Concept dimostrativo realizzato da DYMSTUDIO</span>
+    <span>Attività non reale: dati e contatti illustrativi</span>
   </footer>
 </div>
+<script>
+  // Menu mobile: apre e chiude, si chiude toccando un link o premendo Esc
+  (function () {
+    var btn = document.querySelector('.menu-btn'), nav = document.getElementById('menu-principale');
+    if (!btn || !nav) return;
+    function imposta(aperto) {
+      nav.classList.toggle('open', aperto);
+      btn.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+      btn.setAttribute('aria-label', aperto ? 'Chiudi il menu' : 'Apri il menu');
+    }
+    btn.addEventListener('click', function () { imposta(btn.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) imposta(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { imposta(false); btn.focus(); } });
+    window.matchMedia('(min-width: 720px)').addEventListener('change', function (m) { if (m.matches) imposta(false); });
+  })();
+</script>
 </body>
 </html>
